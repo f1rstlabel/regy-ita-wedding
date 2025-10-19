@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regy & Ita - The Elegant Wedding Invitation</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@300;400;500;600;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <style>
+    /* 1. Global Reset & Variables */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --color-primary: #f5f0ec; /* Putih Gading/Krem Lembut */
+      --color-secondary: #a38c77; /* Emas Klasik/Cokelat Tua */
+      --color-background: #1e1e1e; /* Abu Tua Gelap */
+      --color-text: #e0e0e0;
+      --font-cursive: 'Great Vibes', cursive;
+      --font-serif: 'Playfair Display', serif;
+      --font-sans: 'Lato', sans-serif;
+    }
+    body {
+      font-family: var(--font-serif);
+      color: var(--color-text);
+      background-color: var(--color-background);
+      overflow-x: hidden;
+      overflow-y: hidden; /* Scroll dikunci di awal */
+    }
+    
+    /* 2. Cover Page (Header) */
+    header {
+      height: 100vh;
+      background: url('IMG-20251019-WA0037.jpg') center center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: fixed; 
+      top: 0; left: 0; width: 100%; z-index: 100;
+      transition: transform 1.5s cubic-bezier(0.68, -0.55, 0.27, 1.55); 
+    }
+    header.hidden {
+        transform: translateY(-100vh);
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(18, 18, 18, 0.8); /* Opasitas lebih gelap */
+    }
+    .header-content {
+      position: relative; z-index: 1; padding: 20px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    h1 {
+      font-family: var(--font-cursive);
+      font-size: 7rem; /* Diperbesar */
+      color: var(--color-primary);
+      margin-bottom: 0.2rem; 
+      text-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+    }
+    h2 {
+      font-size: 1.6rem;
+      letter-spacing: 5px; /* Diperlebar */
+      color: var(--color-secondary);
+      margin-bottom: 3rem; 
+      font-weight: 300; /* Lebih tipis */
+      text-transform: uppercase;
+    }
+    .btn {
+      margin-top: 40px;
+      color: var(--color-primary);
+      border: 1px solid var(--color-secondary); /* Border lebih tipis */
+      padding: 14px 40px;
+      border-radius: 5px;
+      transition: 0.4s ease-in-out;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 500;
+      background-color: rgba(163, 140, 119, 0.1); /* Latar belakang sedikit transparan */
+      text-decoration: none;
+    }
+    .btn:hover {
+        background-color: var(--color-secondary);
+        color: var(--color-background);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+    .countdown {
+      display: flex; justify-content: center; gap: 30px;
+      margin-top: 50px; font-size: 1.1rem;
+      font-family: var(--font-sans); font-weight: 300;
+      text-transform: uppercase;
+    }
+    .countdown span {
+      display: block; font-size: 2.8rem; font-weight: 600;
+      line-height: 1; color: var(--color-primary);
+    }
+    
+    /* 3. Main Content & Sections */
+    main { display: none; z-index: 1; }
+    section {
+      min-height: 80vh; padding: 100px 20px; /* Padding lebih besar */
+      background-color: var(--color-background);
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 1s ease-out, transform 1s ease-out; /* Transisi lebih lambat dan elegan */
+    }
+    section.visible { opacity: 1; transform: translateY(0); }
+
+    section h3 {
+        font-family: var(--font-cursive);
+        font-size: 3rem;
+        color: var(--color-secondary);
+        margin-bottom: 10px;
+        font-weight: 400;
+    }
+    section h2 {
+        font-family: var(--font-serif);
+        font-size: 2rem;
+        color: var(--color-primary);
+        margin-bottom: 40px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-weight: 600;
+        border-bottom: 2px solid var(--color-secondary);
+        padding-bottom: 5px;
+    }
+    section p {
+        max-width: 700px;
+        text-align: center;
+        line-height: 1.8;
+        font-family: var(--font-sans);
+        font-weight: 300;
+        font-size: 1.1rem;
+        color: var(--color-text);
+    }
+
+    /* 4. Couple Section Styling */
+    .couple-container {
+        display: flex; justify-content: center; gap: 80px; /* Jarak lebih jauh */
+        margin-top: 50px; flex-wrap: wrap;
+    }
+    .person-card {
+        text-align: center; max-width: 300px;
+        opacity: 0; transform: translateY(20px); 
+        transition: opacity 1s ease-out, transform 1s ease-out;
+        padding: 20px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.03); /* Latar belakang kartu */
+    }
+    .person-card.visible { opacity: 1; transform: translateY(0); }
+    .person-card img {
+        width: 100%; height: 320px; 
+        object-fit: cover; border-radius: 5px; 
+        margin-bottom: 20px;
+        border: 4px solid var(--color-secondary); /* Bingkai elegan */
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+    }
+    .person-card h4 {
+        font-family: var(--font-serif);
+        font-size: 1.8rem;
+        color: var(--color-primary);
+        margin-bottom: 5px;
+    }
+    .person-card p {
+        font-family: var(--font-sans);
+        font-size: 0.95rem;
+        color: #b0b0b0;
+        line-height: 1.5;
+    }
+    .separator {
+        font-family: var(--font-cursive);
+        font-size: 5rem; /* Lebih besar */
+        color: var(--color-secondary);
+        align-self: center;
+        margin-top: 50px;
+    }
+
+    /* 5. Acara/Event Styling */
+    .info-box {
+        margin-top: 50px;
+        border: 1px solid var(--color-secondary);
+        padding: 30px;
+        max-width: 500px;
+        width: 100%;
+        border-radius: 8px;
+        background: rgba(163, 140, 119, 0.05);
+    }
+    .info-box p {
+        font-family: var(--font-sans);
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+        font-weight: 400;
+    }
+    .date-time {
+        font-family: var(--font-serif) !important;
+        font-size: 1.5rem !important;
+        color: var(--color-secondary) !important;
+        margin-bottom: 15px !important;
+        border-bottom: 1px solid rgba(163, 140, 119, 0.4);
+        padding-bottom: 10px;
+        font-weight: 600 !important;
+    }
+
+    /* 6. Gallery Styling */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px; /* Jarak lebih lega */
+      width: 100%;
+      max-width: 1200px;
+      margin-top: 50px;
+    }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 5px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 0.8s ease;
+    }
+    .gallery-item.visible { opacity: 1; transform: scale(1); }
+    .gallery-item img {
+      width: 100%; height: 350px; /* Tinggi seragam */
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease-in-out;
+    }
+    .gallery-item img:hover {
+        transform: scale(1.05);
+    }
+
+    /* 7. Footer & Music Toggle (tetap sama) */
+    footer {
+      background-color: #1a1a1a;
+      padding: 40px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #777;
+      border-top: 1px solid #333;
+      font-family: var(--font-sans);
+    }
+    #music-toggle {
+        position: fixed; bottom: 20px; right: 20px;
+        z-index: 101; cursor: pointer;
+        color: var(--color-secondary); font-size: 1.8rem;
+        width: 45px; height: 45px; background-color: #1a1a1a;
+        border-radius: 50%; display: flex; align-items: center;
+        justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,.5);
+        transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+    #music-toggle:hover {transform: scale(1.1); background-color: #333;}
+    @keyframes spin {0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+    .fa-music.playing {animation: spin 2s linear infinite;}
+
+    /* Media Queries */
+    @media (max-width: 768px){
+        h1{font-size:5rem;} 
+        h2{font-size:1.4rem;}
+        .couple-container{flex-direction:column; align-items:center; gap: 40px;} 
+        .separator{display:none;}
+        section{padding: 60px 15px;}
+        .gallery-item img {height: 250px;}
+        .countdown {gap: 20px;}
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="background-music" loop>
+    <source src="./musik_undangan.mp3" type="audio/mp3">
+  </audio>
+
+  <div id="music-toggle" style="display: none;">
+      <i class="fas fa-music"></i>
+  </div>
+
+  <header id="cover-page">
+    <div class="header-content">
+      <p style="font-family: var(--font-sans); font-size: 1.1rem; color: var(--color-text); margin-bottom: 15px; font-weight: 300;">The Wedding Of</p>
+      <h1>Regy & Ita</h1>
+      <h2>We Are Getting Married</h2>
+      <div class="countdown" id="countdown">
+        <div><span id="days">00</span>Hari</div>
+        <div><span id="hours">00</span>Jam</div>
+        <div><span id="minutes">00</span>Menit</div>
+        <div><span id="seconds">00</span>Detik</div>
+      </div>
+      <a id="openInvite" class="btn">Buka Undangan</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    
+    <section id="salam">
+        <h3>Assalamualaikum Warahmatullaahi Wabarakatuh</h3>
+        <h2>Undangan Pernikahan</h2>
+        <p>
+            Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam resepsi pernikahan putra-putri kami.
+        </p>
+        <p style="margin-top: 20px; font-style: italic;">
+            "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berfikir." (QS. Ar-Rum: 21)
+        </p>
+    </section>
+
+    <section id="couple">
+      <h3>The Beloved</h3>
+      <h2>Regy & Ita</h2>
+      <div class="couple-container">
+        <div class="person-card" data-delay="0">
+          <img src="IMG-20251019-WA0040.jpg" alt="Regy, The Groom">
+          <h4>Regy</h4>
+          <p>Putra Pertama dari:</p>
+          <p class="parent">Bapak Mempelai & Ibu Mempelai</p>
+        </div>
+        <span class="separator">&</span>
+        <div class="person-card" data-delay="300">
+          <img src="IMG-20251019-WA0041.jpg" alt="Ita, The Bride">
+          <h4>Ita</h4>
+          <p>Putri Kedua dari:</p>
+          <p class="parent">Bapak Mempelai & Ibu Mempelai</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="acara">
+      <h3>Save The Date</h3>
+      <h2>Detail Acara</h2>
+      <div class="info-box">
+        <p class="date-time">Akad Nikah</p>
+        <p>🗓️ Sabtu, 27 April 2030</p>
+        <p>⏰ Pukul 09:00 WIB</p>
+        <p>📍 Kediaman Mempelai Wanita</p>
+      </div>
+
+      <div class="info-box" style="margin-top: 30px;">
+          <p class="date-time">Resepsi Pernikahan</p>
+          <p>🗓️ Sabtu, 27 April 2030</p>
+          <p>⏰ Pukul 18:00 - Selesai</p>
+          <p>📍 The Sunroom at Rizal Gardens</p>
+          <p style="margin-top: 20px;"><a href="https://maps.app.goo.gl/ContohLinkPeta" target="_blank" class="btn" style="padding: 10px 25px; font-size: 0.9rem; letter-spacing: 1px; margin-top: 15px; border-width: 1px;">Lihat Lokasi di Peta</a></p>
+      </div>
+    </section>
+
+    <section id="story">
+      <h3>Our Journey</h3>
+      <h2>Kisah Cinta Kami</h2>
+      <p style="margin-bottom: 20px;">
+          Kami berdua telah melewati perjalanan yang panjang hingga akhirnya Allah mempertemukan dan menyatukan kami dalam ikatan suci ini. Kami bersyukur atas setiap momen dan doa restu dari keluarga dan sahabat.
+      </p>
+      <p style="font-style: italic; color: var(--color-secondary); font-weight: 400;">
+          "Bukan hanya rupa, namun juga jiwa yang mencari tempatnya untuk pulang, berlabuh, dan menjadi satu."
+      </p>
+    </section>
+
+    <section id="gallery">
+      <h3>Sweet Memories</h3>
+      <h2>Galeri Foto</h2>
+      <p>Sebuah potret perjalanan cinta kami</p>
+      <div class="gallery-grid">
+        <div class="gallery-item" data-delay="0"><img src="IMG-20251019-WA0037.jpg"></div>
+        <div class="gallery-item" data-delay="100"><img src="IMG-20251019-WA0038.jpg"></div>
+        <div class="gallery-item" data-delay="200"><img src="IMG-20251019-WA0039.jpg"></div>
+        <div class="gallery-item" data-delay="300"><img src="IMG-20251019-WA0044.jpg"></div>
+        <div class="gallery-item" data-delay="400"><img src="IMG-20251019-WA0041.jpg"></div>
+        <div class="gallery-item" data-delay="500"><img src="IMG-20251019-WA0040.jpg"></div>
+      </div>
+    </section>
+
+    <section id="penutup" style="min-height:50vh;">
+      <h3>Our Gratitude</h3>
+      <h2>Penutup</h2>
+      <p>
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.<br>
+      </p>
+      <p style="display:block;margin-top:25px;font-weight:600;color:var(--color-secondary);font-family:var(--font-serif); font-size: 1.2rem;">
+          Wassalamualaikum Warahmatullaahi Wabarakatuh.
+      </p>
+      <p style="margin-top: 30px; font-size: 1.1rem; color: var(--color-primary); font-family: var(--font-serif); font-weight: 500;">
+          Kami yang berbahagia,<br>Regy & Ita
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Love, Gratitude & Happiness</p>
+    <p>© 2025 Regy & Ita Wedding | Designed with ❤️ & Elegance</p>
+  </footer>
+
+  <script>
+    // Countdown
+    const countDownDate = new Date("Nov 01, 2029 18:00:00").getTime();
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = countDownDate - now;
+      const days = Math.floor(distance / (1000*60*60*24));
+      const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+      const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+      const seconds = Math.floor((distance % (1000*60)) / 1000);
+      document.getElementById("days").innerText = days.toString().padStart(2,'0');
+      document.getElementById("hours").innerText = hours.toString().padStart(2,'0');
+      document.getElementById("minutes").innerText = minutes.toString().padStart(2,'0');
+      document.getElementById("seconds").innerText = seconds.toString().padStart(2,'0');
+      if (distance < 0) {
+        clearInterval(timer);
+        document.getElementById("countdown").innerHTML = "<div style='font-size:1.5rem;color:var(--color-secondary);'>Happy Wedding Day!</div>";
+      }
+    },1000);
+
+    const openInvite = document.getElementById("openInvite");
+    const coverPage = document.getElementById("cover-page");
+    const mainContent = document.getElementById("main-content");
+    const bgMusic = document.getElementById("background-music");
+    const musicToggle = document.getElementById("music-toggle");
+    const musicIcon = musicToggle.querySelector('i');
+
+    openInvite.addEventListener("click", () => {
+      // Coba putar musik.
+      bgMusic.play().then(() => {
+        musicIcon.classList.add('playing'); 
+      }).catch(err => {
+        console.log("Autoplay diblokir:", err);
+        musicIcon.classList.remove('playing'); 
+        bgMusic.pause();
+      });
+
+      // Tampilkan konten utama dan sembunyikan cover
+      mainContent.style.display = 'block';
+      musicToggle.style.display = 'flex';
+      coverPage.classList.add("hidden");
+      document.body.style.overflowY = "auto";
+      setTimeout(() => {
+        coverPage.style.display = 'none';
+        setupScrollAnimation();
+      },1500);
+    });
+
+    // Toggle musik manual
+    musicToggle.addEventListener("click", () => {
+      if (bgMusic.paused) {
+        bgMusic.play().then(() => {
+            musicIcon.classList.add('playing');
+        }).catch(error => {
+            console.error("Gagal memutar musik saat diklik:", error);
+        });
+      } else {
+        bgMusic.pause();
+        musicIcon.classList.remove('playing');
+      }
+    });
+
+    // Scroll animation
+    function setupScrollAnimation() {
+        const scrollAnimatedElements = [
+            ...document.querySelectorAll('section'),
+            ...document.querySelectorAll('.person-card'),
+            ...document.querySelectorAll('.info-box')
+        ];
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('gallery-item')) {
+                        const delay = parseInt(entry.target.getAttribute('data-delay')) || 0;
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, delay);
+                    } else {
+                        entry.target.classList.add('visible');
+                    }
+                } else {
+                    entry.target.classList.remove('visible');
+                }
+            });
+        }, { threshold: 0.1 }); 
+
+        scrollAnimatedElements.forEach(el => {
+            observer.observe(el);
+        });
+        galleryItems.forEach(item => {
+            observer.observe(item);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Panggil setupScrollAnimation di awal untuk melihat elemen yang sudah terlihat saat load
+        setupScrollAnimation();
+    });
+  </script>
+</body>
+</html>
